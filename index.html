@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kadıköy Ünal Tesisat – İstanbul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f7f3ed;
+      --warm: #ede8e0;
+      --rust: #c0492b;
+      --rust2: #d9553a;
+      --brown: #2e1e14;
+      --mid: #5a3e32;
+      --muted: #8a7060;
+      --white: #ffffff;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 6%;
+      background: rgba(247,243,237,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(46,30,20,0.1);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--brown); letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--rust); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rust); }
+    .nav-cta {
+      background: var(--rust) !important; color: var(--white) !important;
+      padding: 0.55rem 1.3rem; border-radius: 3px;
+    }
+    .nav-cta:hover { background: var(--rust2) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--brown); border-radius: 2px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--brown);
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 5% 5rem 6%;
+      position: relative;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--rust2); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      animation: fadeL 0.9s ease both;
+    }
+    .hero-eyebrow::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--rust2); }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      color: var(--white); line-height: 1.05;
+      font-weight: 700; letter-spacing: 0.01em;
+      margin-bottom: 1.5rem;
+      animation: fadeL 0.9s 0.12s ease both;
+    }
+    .hero h1 em { color: var(--rust2); font-style: normal; display: block; }
+    .hero-desc {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem; line-height: 1.8;
+      max-width: 400px; margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeL 0.9s 0.24s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeL 0.9s 0.36s ease both;
+    }
+    .btn-rust {
+      background: var(--rust); color: var(--white);
+      padding: 1rem 2.2rem; border-radius: 3px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-rust:hover { background: var(--rust2); transform: translateY(-2px); }
+    .btn-line {
+      border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75);
+      padding: 1rem 2.2rem; border-radius: 3px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: border-color 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-line:hover { border-color: var(--rust2); color: var(--rust2); transform: translateY(-2px); }
+    /* hero right – decorative panel */
+    .hero-right {
+      background: linear-gradient(160deg, #3d2315 0%, #1e0f08 100%);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 5rem 5%;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      animation: fadeR 0.9s 0.4s ease both;
+    }
+    .hero-stats-v {
+      display: flex; flex-direction: column; gap: 2.5rem; width: 100%;
+    }
+    .v-stat { display: flex; align-items: center; gap: 1.5rem; }
+    .v-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 700; color: var(--rust2); line-height: 1;
+      min-width: 100px;
+    }
+    .v-stat-info h4 { color: var(--white); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.05em; }
+    .v-stat-info p { color: rgba(255,255,255,0.4); font-size: 0.8rem; font-weight: 300; margin-top: 0.2rem; }
+    .hero-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.07); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rust); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .section-label::before { content: ''; width: 24px; height: 1px; background: var(--rust); }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 700; color: var(--brown);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.75; max-width: 480px; font-weight: 300; }
+
+    /* ── SERVICES ── */
+    #hizmetler { background: var(--white); }
+    .services-wrap {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0; border: 1px solid rgba(46,30,20,0.1); border-radius: 8px; overflow: hidden;
+      margin-top: 3rem;
+    }
+    .svc {
+      padding: 2.2rem 2rem;
+      border-right: 1px solid rgba(46,30,20,0.08);
+      border-bottom: 1px solid rgba(46,30,20,0.08);
+      transition: background 0.2s;
+      position: relative;
+    }
+    .svc:hover { background: #fdf8f3; }
+    .svc:hover .svc-num { color: var(--rust); }
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 700;
+      color: rgba(46,30,20,0.06);
+      line-height: 1; margin-bottom: 0.8rem;
+      transition: color 0.3s;
+    }
+    .svc h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--brown); margin-bottom: 0.6rem;
+    }
+    .svc p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; font-weight: 300; }
+
+    /* ── ABOUT/WHY ── */
+    #neden { background: var(--cream); }
+    .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+    .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .why-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem; border-radius: 6px;
+      border: 1px solid rgba(46,30,20,0.07);
+      background: var(--white);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .why-item:hover { border-color: rgba(192,73,43,0.25); transform: translateX(4px); }
+    .why-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(192,73,43,0.08); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .why-item h4 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brown); margin-bottom: 0.3rem; }
+    .why-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+    .why-visual {
+      background: var(--brown);
+      border-radius: 8px; padding: 3rem 2.5rem;
+      display: flex; flex-direction: column; gap: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: 'ÜNAL';
+      position: absolute; bottom: -1rem; right: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem; font-weight: 700;
+      color: rgba(255,255,255,0.04); line-height: 1;
+      pointer-events: none;
+    }
+    .wv-item { display: flex; flex-direction: column; gap: 0.4rem; }
+    .wv-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust2); }
+    .wv-value { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); }
+    .wv-divider { height: 1px; background: rgba(255,255,255,0.07); }
+
+    /* ── REVIEWS ── */
+    #yorumlar { background: var(--white); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .rev-card {
+      background: var(--cream);
+      border: 1px solid rgba(46,30,20,0.08);
+      border-radius: 8px; padding: 1.8rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+    .rev-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(46,30,20,0.1); }
+    .rev-quote {
+      position: absolute; top: 1rem; right: 1.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; color: rgba(192,73,43,0.12); line-height: 1;
+    }
+    .rev-stars { color: #e6a817; font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 0.8rem; }
+    .rev-text { color: var(--mid); font-size: 0.9rem; line-height: 1.75; font-weight: 300; font-style: italic; margin-bottom: 1.3rem; }
+    .rev-person { display: flex; align-items: center; gap: 0.8rem; }
+    .rev-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rust), var(--brown));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 0.85rem;
+    }
+    .rev-name { font-weight: 700; color: var(--brown); font-size: 0.9rem; }
+    .rev-meta { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: var(--cream); border: 1px solid rgba(46,30,20,0.1);
+      border-radius: 50px; padding: 0.8rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .pill-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--brown); }
+    .pill-stars { color: #e6a817; font-size: 0.9rem; letter-spacing: 2px; }
+    .pill-count { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+
+    /* ── CONTACT ── */
+    #iletisim { background: var(--cream); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .contact-list { display: flex; flex-direction: column; gap: 1rem; }
+    .citem {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--white); border: 1px solid rgba(46,30,20,0.08);
+      border-radius: 6px; padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .citem:hover { border-color: rgba(192,73,43,0.25); }
+    .citem-icon {
+      width: 42px; height: 42px; min-width: 42px;
+      background: rgba(192,73,43,0.07); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .citem h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.25rem; }
+    .citem p, .citem a { font-size: 0.9rem; color: var(--mid); text-decoration: none; font-weight: 300; line-height: 1.6; }
+    .citem a:hover { color: var(--rust); }
+    .hours-compact { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; margin-top: 0.4rem; }
+    .hrow { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); padding: 0.15rem 0; border-bottom: 1px dashed rgba(46,30,20,0.07); }
+    .hrow .hday { color: var(--mid); font-weight: 600; }
+    .hrow.closed .hday, .hrow.closed span { color: rgba(46,30,20,0.35); text-decoration: line-through; }
+    .cta-stack { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+    .cta-link {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 1rem 1.5rem; border-radius: 6px;
+      font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: transform 0.2s, opacity 0.2s;
+    }
+    .cta-link:hover { transform: translateX(4px); opacity: 0.92; }
+    .cta-rust { background: var(--rust); color: var(--white); }
+    .cta-wa { background: #25d366; color: var(--white); }
+    .cta-map { background: var(--brown); color: var(--white); }
+    .map-wrap { border-radius: 8px; overflow: hidden; border: 1px solid rgba(46,30,20,0.1); box-shadow: 0 8px 30px rgba(46,30,20,0.08); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      padding: 2.5rem 6%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      border-top: 3px solid var(--rust);
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--white); }
+    .footer-logo span { color: var(--rust2); }
+    footer p { color: rgba(255,255,255,0.4); font-size: 0.82rem; font-weight: 300; }
+
+    /* ── FLOAT ── */
+    .float-call {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--rust); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(192,73,43,0.45);
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{box-shadow:0 6px 24px rgba(192,73,43,0.45)} 50%{box-shadow:0 6px 36px rgba(192,73,43,0.7)} }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeL { from{opacity:0;transform:translateX(-24px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes fadeR { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .why-layout { grid-template-columns:1fr; }
+      .why-visual { display:none; }
+      .contact-layout { grid-template-columns:1fr; gap:2rem; }
+    }
+    @media(max-width:768px){
+      .nav-links { display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--cream); padding:1.5rem 6%; gap:1rem; border-bottom:1px solid rgba(46,30,20,0.1); }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      footer { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ünal <span>Tesisat</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#neden">Neden Biz?</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Kadıköy · İstanbul · Güvenilir Tesisat</div>
+    <h1>Kadıköy'ün<br>Güvendiği<br><em>Tesisatçısı</em></h1>
+    <p class="hero-desc">Yıllarca süren tecrübe, dürüst işçilik ve temiz çalışma anlayışıyla her tesisat sorununda yanınızdayız. Mahmut usta ve ekibimizle tanışın.</p>
+    <div class="hero-actions">
+      <a href="tel:+905363853981" class="btn-rust">📞 Hemen Ara</a>
+      <a href="#hizmetler" class="btn-line">🔧 Hizmetler</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats-v">
+      <div class="v-stat">
+        <div class="v-stat-num">4.9★</div>
+        <div class="v-stat-info"><h4>Google Puanı</h4><p>56 doğrulanmış yorum</p></div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="v-stat">
+        <div class="v-stat-num">56+</div>
+        <div class="v-stat-info"><h4>Mutlu Müşteri</h4><p>Google'da gerçek yorumlar</p></div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="v-stat">
+        <div class="v-stat-num">6/7</div>
+        <div class="v-stat-info"><h4>Çalışma Günleri</h4><p>Pzt–Cmt, 09:00–18:00</p></div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="v-stat">
+        <div class="v-stat-num">%100</div>
+        <div class="v-stat-info"><h4>Dürüst İşçilik</h4><p>Gizli ücret yok, sözümüz var</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="reveal">
+    <div class="section-label">Uzmanlık Alanlarımız</div>
+    <h2 class="section-title">Tesisat Hizmetleri</h2>
+    <p class="section-sub">Doğalgaz, su, pis su ve ısıtma sistemlerinde profesyonel çözümler.</p>
+  </div>
+  <div class="services-wrap reveal">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <h3>Doğalgaz Tesisatı</h3>
+      <p>Doğalgaz boru montajı, kaçak tespiti ve acil müdahale. Yeni taşınmalarda hızlı kurulum.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <h3>Su Tesisatı</h3>
+      <p>Musluk, vana, boru tamiri ve komple su hattı yenileme işlemleri.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <h3>Su Kaçağı Tespiti</h3>
+      <p>Modern ekipmanlarla gizli su kaçaklarını tespit edip kalıcı olarak çözüyoruz.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <h3>Pis Su & Tıkanıklık</h3>
+      <p>Lavabo, tuvalet ve mutfak gideri tıkanıklıklarının açılması ve boru yenileme.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <h3>Kalorifer & Isıtma</h3>
+      <p>Petek, boru ve ısıtma sistemi onarımı ile yeni kurulum hizmetleri.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <h3>Kombi & Şofben</h3>
+      <p>Kombi arızaları, şofben montajı ve bakımı konusunda uzman destek.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEDEN ── -->
+<section id="neden">
+  <div class="why-layout">
+    <div class="reveal">
+      <div class="section-label">Neden Ünal Tesisat?</div>
+      <h2 class="section-title">Kadıköy'ün Tercihi</h2>
+      <p class="section-sub" style="margin-bottom:2rem">Yıllardır aynı müşteriler bizi tekrar arar. Nedeni basit: dürüst çalışıyoruz.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <div><h4>Dürüst & Güvenilir</h4><p>Yıllardır çalışan müşterilerimiz bizi tavsiye ediyor. Söz verdiğimizi yapıyoruz.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✨</div>
+          <div><h4>Temiz İşçilik</h4><p>İşimiz bittikten sonra evinizi temiz ve düzenli bırakıyoruz.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <div><h4>Hızlı Müdahale</h4><p>Aynı gün gelip sorunuzu çözüyoruz. Acil durumlarda bekletmiyoruz.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💰</div>
+          <div><h4>Makul Fiyat</h4><p>Gizli ücret yok. İşe başlamadan önce net fiyat veriyoruz.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="wv-item">
+        <div class="wv-label">Adres</div>
+        <div class="wv-value">Kadıköy, İstanbul</div>
+      </div>
+      <div class="wv-divider"></div>
+      <div class="wv-item">
+        <div class="wv-label">Çalışma Günleri</div>
+        <div class="wv-value">Pzt – Cmt</div>
+      </div>
+      <div class="wv-divider"></div>
+      <div class="wv-item">
+        <div class="wv-label">Çalışma Saatleri</div>
+        <div class="wv-value">09:00 – 18:00</div>
+      </div>
+      <div class="wv-divider"></div>
+      <div class="wv-item">
+        <div class="wv-label">Google Puanı</div>
+        <div class="wv-value">4.9 / 5.0 ★</div>
+      </div>
+      <div class="wv-divider"></div>
+      <div class="wv-item">
+        <div class="wv-label">Telefon</div>
+        <div class="wv-value" style="font-size:1.25rem">+90 536 385 39 81</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YORUMLAR -->
+<section id="yorumlar">
+  <div class="reveal">
+    <div class="section-label">Müşteri Yorumları</div>
+    <h2 class="section-title">Gerçek Deneyimler</h2>
+    <div class="rating-pill">
+      <div class="pill-num">4.9</div>
+      <div>
+        <div class="pill-stars">★★★★★</div>
+        <div class="pill-count">56 Google Yorumu</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="rev-card">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Mahmut Bey gerçekten temiz iş çıkarttı, kendisine teşekkür ediyorum. Gönül rahatlığıyla işçiliğine güvenebilirsiniz."</p>
+      <div class="rev-person">
+        <div class="rev-avatar">M</div>
+        <div>
+          <div class="rev-name">Müşteri</div>
+          <div class="rev-meta">5 ay önce · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Mahmut usta ile yıllardır çalışırım. Çok dürüst ve güvenilir iş yapar. Sonuna kadar tavsiyedir."</p>
+      <div class="rev-person">
+        <div class="rev-avatar">RH</div>
+        <div>
+          <div class="rev-name">Rengin Hazal</div>
+          <div class="rev-meta">2 ay önce · 5 yorum · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Yeni taşındığımda evde setüstü ocağın doğalgaz borusu için ustayı aradım, hemen gelip halletti. İşçiliği iyi."</p>
+      <div class="rev-person">
+        <div class="rev-avatar">AY</div>
+        <div>
+          <div class="rev-name">Aykut Yıldırım</div>
+          <div class="rev-meta">5 ay önce · Yerel Rehber · 8 fotoğraf · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="reveal">
+    <div class="section-label">Bize Ulaşın</div>
+    <h2 class="section-title">İletişim & Konum</h2>
+  </div>
+  <div class="contact-layout reveal">
+    <div>
+      <div class="contact-list">
+        <div class="citem">
+          <div class="citem-icon">📍</div>
+          <div>
+            <h4>Adres</h4>
+            <p>Rasimpaşa, Duatepe Sk. No:46<br>54000 Kadıköy / İstanbul, Türkiye</p>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="citem-icon">📞</div>
+          <div>
+            <h4>Telefon</h4>
+            <a href="tel:+905363853981">+90 536 385 39 81</a>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="citem-icon">🕐</div>
+          <div>
+            <h4>Çalışma Saatleri</h4>
+            <div class="hours-compact">
+              <div class="hrow closed"><span class="hday">Pazar</span><span>Kapalı</span></div>
+              <div class="hrow"><span class="hday">Pazartesi</span><span>09:00–18:00</span></div>
+              <div class="hrow"><span class="hday">Salı</span><span>09:00–18:00</span></div>
+              <div class="hrow"><span class="hday">Çarşamba</span><span>09:00–18:00</span></div>
+              <div class="hrow"><span class="hday">Perşembe</span><span>09:00–18:00</span></div>
+              <div class="hrow"><span class="hday">Cuma</span><span>09:00–18:00</span></div>
+              <div class="hrow"><span class="hday">Cumartesi</span><span>09:00–18:00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-stack">
+        <a href="tel:+905363853981" class="cta-link cta-rust">📞 Hemen Ara — +90 536 385 39 81</a>
+        <a href="https://wa.me/905363853981" target="_blank" class="cta-link cta-wa">💬 WhatsApp'tan Yaz</a>
+        <a href="https://maps.google.com/?q=Duatepe+Sk+No:46+Kadıköy+İstanbul" target="_blank" class="cta-link cta-map">🗺️ Google Maps'te Gör</a>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.8!2d29.0311!3d40.9868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDU5JzEyLjUiTiAyOcKwMDEnNTIuMCJF!5e0!3m2!1str!2str!4v1234567890"
+        width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ünal <span>Tesisat</span></div>
+  <p>© 2024 Kadıköy Ünal Tesisat · Tüm hakları saklıdır.</p>
+  <p>Kadıköy, İstanbul · Pzt–Cmt 09:00–18:00</p>
+</footer>
+
+<a href="tel:+905363853981" class="float-call" title="Hemen Ara">📞</a>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
